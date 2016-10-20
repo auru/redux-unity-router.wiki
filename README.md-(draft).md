@@ -107,7 +107,7 @@ export default store;
 
 Now you've got yourself a simple routing system!
 
-After navigating to `/news/1?edit=true#title` you can expect your store's state to contain `router` entry similar to:
+After navigating to `/news/1?edit=true#title` you can expect your store's state to contain `'router'` entry similar to:
 ```json
 {
     "pathname": "/news",
@@ -150,12 +150,12 @@ An array of [routes](#route-object). If any of the routes can be matched to the 
 ### `immutable` {Boolean} *optional* 
 **Default:** `false`
 
-If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
+If you use [immutable](https://facebook.github.io/immutable-js/) store, set this to `true`.
 
 ### `slice` {String} *optional*
 **Default:** `'router'`
 
-Store's key, that will contain router's data.
+Store's key, that will contain `router`'s data.
 
 ## `route` {Object}
 An object containing route's definition.
@@ -267,10 +267,10 @@ Go back or forward in history stack.
 e.g. `-1`
 
 ### `goBack()`
-Equivalent to `go(-1)`
+Equivalent to `go(-1)`.
 
 ### `goForward()`
-Equivalent to `go(1)`
+Equivalent to `go(1)`.
 
 ### `goToRoute(payload)`
 Navigate to the predefined route.
@@ -287,7 +287,7 @@ If our route contains parameters, you should provide them here.
 Plain query object.
 
 ##### `hash` {String} *optional*
-Hash for the resulting url. *optional*
+Hash for the resulting url.
 
 ### Example:
 If you've defined a route like this:
@@ -333,7 +333,7 @@ Internally **Redux-Unity-Router** dispatches actions with following action-types
 *     @@REDUX_UNITY_ROUTER/**GO_TO_ROUTE**
 
 Keep in mind, that if you want to handle actions with these action-types in your **reducers**, all actions except for 
-@@REDUX_UNITY_ROUTER/**LOCATION_CHANGED** will be swallowed by **Redux-Unity-Router**'s middleware
+@@REDUX_UNITY_ROUTER/**LOCATION_CHANGED** will be swallowed by **Redux-Unity-Router**'s middleware.
 
 # React components
 
@@ -342,17 +342,17 @@ Although you can easily manage application's layout based on the router's redux 
 ## `<RouterProvider>`
 ### Props
 #### `routes` {Array}
-Array of routes. We advice you use the same array for `createRouter` and `<RouterProvider>`.
+An array of routes. We advice you use the same array for both `createRouter` and `<RouterProvider>`.
 
 #### `immutable` {Boolean}
 **Default:** `false`
 
-If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
+If you use [immutable](https://facebook.github.io/immutable-js/) store, set this to `true`.
 
 #### `slice` {String} *optional*
 **Default:** `'router'`
 
-Store's key, that will contain router's data. Use the same one you've used in `createRouter` setting up your store.
+Store's key, that will contain `router`'s data. Use the same one you've used in `createRouter` setting up your store.
 
 ## `<Link>`
 ### Props
@@ -375,7 +375,7 @@ Supports all default `<a>` properties.
 ```
 
 ## `<Fragment>`
-Display react components or other `<Fragment>`s based on current route.
+Displays react components and other `<Fragment>`s based on current route.
 
 ### Props
 
