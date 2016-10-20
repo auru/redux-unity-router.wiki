@@ -137,7 +137,7 @@ An object containing route's definition
 ### `pattern` {Object|String}
 **Redux-unity-router** uses [path-to-regexp](https://github.com/pillarjs/path-to-regexp) for route-matching. There's also [a handy tool](http://forbeslindesay.github.io/express-route-tester/) to test your patterns.
 
-Although you can declare patterns in the form of strings, that becomes problematic, when you want to match a route with query parameters, that may appear in arbitrary order.  For these situation you may want to declare a pattern in a form `object`:
+Although you can declare patterns in the form of strings, that becomes problematic, when you want to match a route with query parameters, that may appear in arbitrary order.  For these situation you may want to declare a pattern in a form of a plain `object`:
 
 #### `path` {String} *Optional*
 Same as you'd declare a pattern in a form of a string.
