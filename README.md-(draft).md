@@ -119,7 +119,7 @@ Router factory, that returns an instance of the router object, containing: [midd
 History object created by [abstraction](https://github.com/mjackson/history) over browser's History API .
 
 ### `routes` {Array}
-An array of [routes](#route-object)
+An array of [routes](#route-object). If any of the routes can be matched to the same pattern, the route that has been declared first in `routes` array will take precedence.
 
 ### `immutable` {Boolean} *Optional* 
 **Default:** `false`
@@ -155,7 +155,7 @@ It is recommended that you define route's id, so you can easily navigate to it w
 Any arbitrary data you want reflected in the redux store, when the route is matched.
 
 ### `routes` {Array} *Optional*
-Any sub-routes a route may have. All the patterns and data of these sub-routes will be merged with their parent's .
+Any sub-routes a route may have. All the patterns and data of these sub-routes will be merged with their parent's . Sub-routes always take precedence over their parents in the matching process.
 
 ## Example:
 
@@ -170,14 +170,21 @@ const routes = [
                 routes: [
                     {
                         id: 'UserEdit',
+                        data: {
+                          pageTitle: 'Edit User Profile'
+                        },
                         pattern: {
                             query: {
-                                edit: true
+                                edit: 'true'
                             }
                         }
                     },
                     {
                         id: 'UserLogout',
+                        data: {
+                          message: 'goodbye'
+                        },
+                
                         pattern: {
                             path: 'logout'
                         }
@@ -187,9 +194,9 @@ const routes = [
         ]
 
 // This will produce 3 patterns:
-// { path: '/user/:id', query: { edit: 'true' } }
-// { path: '/user/:id/logout' }
-// { path: '/user/:id' }
+// { path: '/user/:id', query: { edit: 'true' }, data: { pageTitle: 'User Profile' } }
+// { path: '/user/:id/logout', data: { pageTitle: 'Edit User Profile' } }
+// { path: '/user/:id', data: { pageTitle: 'User Profile', message: ''goodbye' } }
 ```
 
 ## actions
