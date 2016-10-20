@@ -1,4 +1,4 @@
-#Redux Unity Router
+# Redux Unity Router
 
 > Simple routing for your redux application.
 
@@ -6,19 +6,19 @@ The main purpose of this router is to mirror your browser history to the redux s
 
 **We also provide [React bindings](#react-components)!**
 
-#Table of Contents
+# Table of Contents
 
   * [Installation](#installation)
   * [Usage](#usage)
   * [API](#api)
-    * [createRouter](#createrouter)
+    * [createRouter](#createrouter-history-routes-immutable-slice-)
     * [actions](#actions)
-    * [actionTypes](#actionTypes)
+    * [actionTypes](#actiontypes)
   * [React components](#react-components)
   * [Examples](#examples)
 
 
-#Installation
+# Installation
 
 Install `redux-unity-router` package from npm:
 
@@ -26,7 +26,7 @@ Install `redux-unity-router` package from npm:
 npm i --save redux-unity-router
 ```
 
-#Usage
+# Usage
 
 Before proceeding to the next step, we suggest you create a file containing your routes:
 
@@ -105,9 +105,9 @@ You can manage your layout by using `<RouterProvider>`, `<Fragment>` and `<Link>
 They should help keep your application simple and maintainable.
 
 
-#API
+# API
 
-##`createRouter({ history, routes, immutable, slice })`
+## `createRouter({ history, routes, immutable, slice })`
 
 ```js
 import { createRouter } from 'redux-unity-router'
@@ -115,49 +115,49 @@ import { createRouter } from 'redux-unity-router'
 
 Router factory, that returns an instance of the router object, containing: [middleware](http://redux.js.org/docs/advanced/Middleware.html), [enhancer](http://redux.js.org/docs/api/applyMiddleware.html) and [reducer](http://redux.js.org/docs/basics/Reducers.html).
 
-###`history` {Object}
+### `history` {Object}
 History object created by [abstraction](https://github.com/mjackson/history) over browser's History API .
 
-###`routes` {Array}
+### `routes` {Array}
 An array of [routes](#route)
 
-###`immutable` {Boolean} *Optional* 
+### `immutable` {Boolean} *Optional* 
 **Default:** `false`
 
 If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
 
-###`slice` {String} *Optional*
+### `slice` {String} *Optional*
 **Default:** `router`
 
 Store's key, that will contain router's data.
 
-##`route` {Object}
+## `route` {Object}
 An object containing route's definition
 
-###`pattern` {Object|String}
+### `pattern` {Object|String}
 **Redux-unity-router** uses [path-to-regexp](https://github.com/pillarjs/path-to-regexp) for route-matching. There's also [a handy tool](http://forbeslindesay.github.io/express-route-tester/) to test your patterns.
 
 Although you can declare patterns in the form of strings, that becomes problematic, when you want to match a route with query parameters, that may appear in arbitrary order.  For these situation you may want to declare a pattern in a form `object`:
 
-####`path` {String} *Optional*
+#### `path` {String} *Optional*
 Same as you'd declare a pattern in a form of a string.
 
-####`query` {Object} *Optional*
+#### `query` {Object} *Optional*
 Plain query object.
 
-###`id` {String} *Optional (but recommended)*
+### `id` {String} *Optional (but recommended)*
 **Default:** `pattern` if `typeof pattern === 'string'` or `pattern.path` if `typeof pattern === 'object'`
 
 Unique Id of the route. 
 It is recommended that you define route's id, so you can easily navigate to it with `<Link>` component.
 
-###`data` {Object}
+### `data` {Object}
 Any arbitrary data you want reflected in the redux store, when the route is matched.
 
-###`routes` {Array} *Optional*
+### `routes` {Array} *Optional*
 Any sub-routes a route may have. All the patterns and data of these sub-routes will be merged with their parent's .
 
-##Example:
+## Example:
 
 ```js
 const routes = [
@@ -192,49 +192,49 @@ const routes = [
 // { path: '/user/:id' }
 ```
 
-##actions
+## actions
 
-##actionTypes
+## actionTypes
 
-#React components
+# React components
 
-Although you can easily manage your layout based on the router's redux store data, we do provide some handy react components for 
+Although you can easily manage application's layout based on the router's redux store data, we do provide some handy react components for you to use.
 
-##`<RouterProvider>`
-###Props
-####`routes` {Object}
+## `<RouterProvider>`
+### Props
+#### `routes` {Object}
 Array of routes. We advice you use the same object for `createRouter` and `<RouterProvider>`.
 
-####`immutable` {Boolean}
+#### `immutable` {Boolean}
 If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
 
-####`slice` {String} *Optional*
+#### `slice` {String} *Optional*
 Store's key, that will contain router's data. Use the same one you've used in `createRouter` setting up your store.
 
-##`<Link>`
-###Props
+## `<Link>`
+### Props
 Supports any default `<a>` properties
 
 #### `to` {Object|String}
 
-###Example
-```js
+### Example
+```html
 <Link to="/application">Main page</Link>
 <Link to={{ pathname: '/application/news', query: { id: 'news-id' }, hash: 'comment-box' }}>Main page</Link>
 <Link to={{ id: 'Settings' }}></Link>
 ```
 
-##`<Fragment>`
+## `<Fragment>`
 
-###Props
+### Props
 
-####`id` {String}
+#### `id` {String}
 Id yours route from routes. On nesting Fragment ID's joining.
 
-####`redirect` {String|Object}
+#### `redirect` {String|Object}
 
-###Example
-```js
+### Example
+```html
 <Fragment id="Main">
     Main component for my application.
 
@@ -254,4 +254,8 @@ Id yours route from routes. On nesting Fragment ID's joining.
 </Fragment>
 ```
 
-##Examples
+## Examples
+We provide a basic example of working React app that you can dig into. Just clone this repo and run:
+```bash
+npm run build-examples
+```
