@@ -104,16 +104,16 @@ export default store;
 
 Now you've got yourself a simple routing system!
 
-After navigating to `/news/1?edit=true` you can expect your store's state to contain `router` entry similar to:
+After navigating to `/news/1?edit=true#title` you can expect your store's state to contain `router` entry similar to:
 ```json
 {
     "pathname": "/news",
-    "search": "",
-    "hash": "",
+    "search": "?edit=true",
+    "hash": "#title",
     "key": "gmj9fs",
     "query": {"edit": "true"},
     "state": {},
-    "path": "/news",
+    "path": "/news/1?edit=true",
     "route": {
         "pattern": {"path": "/news/:id"},
         "id": "Item",
