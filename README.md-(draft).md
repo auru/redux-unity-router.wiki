@@ -43,10 +43,13 @@ export default {
         {
             id: 'News',
             pattern: '/news/',
+            data: {
+               pageTitle: 'My news'
+            },
             routes: [
                 {
                     id: 'Item',
-                    pattern: '/:id'
+                    pattern: ':id'
                 }
             ]
         },
@@ -100,6 +103,26 @@ export default store;
 ```
 
 Now you've got yourself a simple routing system!
+
+After navigating to `/news/1?edit=true` you can expect your store's state to contain `router` entry similar to:
+```json
+{
+    "pathname": "/news",
+    "search": "",
+    "hash": "",
+    "key": "gmj9fs",
+    "query": {"edit": "true"},
+    "state": {},
+    "path": "/news",
+    "route": {
+        "pattern": {"path": "/news/:id"},
+        "id": "Item",
+        "idPath": "News:Item",
+        "params": {"id": "1"},
+        "data": {"pageTitle": "My news"}
+    }
+}
+```
 
 You can manage your layout by using `<RouterProvider>`, `<Fragment>` and `<Link>` React-components.
 They should help keep your application simple and maintainable.
