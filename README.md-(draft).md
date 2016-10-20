@@ -158,7 +158,7 @@ Store's key, that will contain router's data.
 An object containing route's definition
 
 ### `pattern` {Object|String}
-**Redux-unity-router** uses [path-to-regexp](https://github.com/pillarjs/path-to-regexp) for route-matching. There's also [a handy tool](http://forbeslindesay.github.io/express-route-tester/) to test your patterns.
+**Redux-Unity-Router** uses [path-to-regexp](https://github.com/pillarjs/path-to-regexp) for route-matching. There's also [a handy tool](http://forbeslindesay.github.io/express-route-tester/) to test your patterns.
 
 Although you can declare patterns in the form of strings, that becomes problematic, when you want to match a route with query parameters, that may appear in arbitrary order.  For these situation you may want to declare a pattern in a form of a plain `object`:
 
@@ -223,17 +223,46 @@ const routes = [
 ```
 
 ## actions
+```js
+import { actions } from 'redux-unity-router'
+```
+or
+```js
+import actions from 'redux-unity-router/actions'
+```
+
+These a actually action-creators (functions, that produce action plain objects)
 
 ## actionTypes
+```js
+import { actionTypes } from 'redux-unity-router'
+```
+or
+```js
+import actionTypes from 'redux-unity-router/actionTypes'
+```
+
+Internally **Redux-Unity-Router** dispatches actions with following action-types
+
+*     @@REDUX_UNITY_ROUTER/**LOCATION_CHANGED**
+*     @@REDUX_UNITY_ROUTER/**PUSH**
+*     @@REDUX_UNITY_ROUTER/**REPLACE**
+*     @@REDUX_UNITY_ROUTER/**GO**
+*     @@REDUX_UNITY_ROUTER/**GO_BACK**
+*     @@REDUX_UNITY_ROUTER/**GO_FORWARD**
+*     @@REDUX_UNITY_ROUTER/**GO_TO_ROUTE**
+
+Keep in mind, that if you want to handle actions with these action-types in your **reducers**, all actions except for 
+@@REDUX_UNITY_ROUTER/**LOCATION_CHANGED** will be swallowed by **Redux-Unity-Router**'s middleware
 
 # React components
 
-Although you can easily manage application's layout based on the router's redux store data, we do provide some handy react components for you to use.
+Although you can easily manage application's layout based on the router's redux store data, we do provide some handy react components for you to use:
 
 ## `<RouterProvider>`
 ### Props
-#### `routes` {Object}
-Array of routes. We advice you use the same object for `createRouter` and `<RouterProvider>`.
+#### `routes` {Array}
+Array of routes. We advice you use the same array for `createRouter` and `<RouterProvider>`.
 
 #### `immutable` {Boolean}
 If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
