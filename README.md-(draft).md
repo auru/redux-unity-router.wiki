@@ -119,7 +119,7 @@ Router factory, that returns an instance of the router object, containing: [midd
 History object created by [abstraction](https://github.com/mjackson/history) over browser's History API .
 
 ### `routes` {Array}
-An array of [routes](#route)
+An array of [routes](#route-object)
 
 ### `immutable` {Boolean} *Optional* 
 **Default:** `false`
