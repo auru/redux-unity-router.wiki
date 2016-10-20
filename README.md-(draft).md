@@ -231,7 +231,29 @@ or
 import actions from 'redux-unity-router/actions'
 ```
 
-These a actually action-creators (functions, that produce action plain objects)
+Actually, these are action-creators (functions, that produce plain action objects). You can use them if you want to programmatically navigate to any part of your application. Most of them correspond to standard methods of browser's History API (except for `goToRoute` and `locationChange`)
+
+### `push(payload)`
+Navigate to new url/path. 
+
+#### `payload` {String/Object}
+You can 
+
+### `replace(payload)`
+Navigate to new url/path, replacing current history entry.
+
+### `go(payload)`
+Go back or forward in history stack.
+
+### `goBack(payload)`
+Equivalent to `go(-1)`
+
+### `goForward(payload)`
+Equivalent to `go(1)`
+
+### `goToRoute(payload)`
+
+### `locationChange(payload)`
 
 ## actionTypes
 ```js
