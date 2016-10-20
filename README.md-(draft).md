@@ -15,6 +15,9 @@ The main purpose of this router is to mirror your browser history to the redux s
     * [actions](#actions)
     * [actionTypes](#actiontypes)
   * [React components](#react-components)
+    * [`<RouterProvider>`](#routerprovider)
+    * [`<Fragment>`](#fragment)
+    * [`<Link>`](#link)
   * [Examples](#examples)
 
 
@@ -124,7 +127,7 @@ After navigating to `/news/1?edit=true#title` you can expect your store's state 
 }
 ```
 
-You can manage your layout by using `<RouterProvider>`, `<Fragment>` and `<Link>` React-components.
+You can manage your layout by using [`<RouterProvider>`](#routerprovider), [`<Fragment>`](#fragment) and [`<Link>`](#link) React-components.
 They should help keep your application simple and maintainable.
 
 
@@ -139,37 +142,37 @@ import { createRouter } from 'redux-unity-router'
 Router factory, that returns an instance of the router object, containing: [middleware](http://redux.js.org/docs/advanced/Middleware.html), [enhancer](http://redux.js.org/docs/api/applyMiddleware.html) and [reducer](http://redux.js.org/docs/basics/Reducers.html).
 
 ### `history` {Object}
-History object created by [abstraction](https://github.com/mjackson/history) over browser's History API .
+History object created by [abstraction](https://github.com/mjackson/history) over browser's History API.
 
 ### `routes` {Array}
 An array of [routes](#route-object). If any of the routes can be matched to the same pattern, the route that has been declared first in `routes` array will take precedence.
 
-### `immutable` {Boolean} *Optional* 
+### `immutable` {Boolean} *optional* 
 **Default:** `false`
 
 If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
 
-### `slice` {String} *Optional*
-**Default:** `router`
+### `slice` {String} *optional*
+**Default:** `'router'`
 
 Store's key, that will contain router's data.
 
 ## `route` {Object}
-An object containing route's definition
+An object containing route's definition.
 
 ### `pattern` {Object|String}
 **Redux-Unity-Router** uses [path-to-regexp](https://github.com/pillarjs/path-to-regexp) for route-matching. There's also [a handy tool](http://forbeslindesay.github.io/express-route-tester/) to test your patterns.
 
-Although you can declare patterns in the form of strings, that becomes problematic, when you want to match a route with query parameters, that may appear in arbitrary order.  For these situation you may want to declare a pattern in a form of a plain `object`:
+Although you can declare patterns in the form of `string`s, that becomes problematic, when you want to match a route with query parameters, that may appear in arbitrary order. For this situation you may want to declare a pattern in a form of a plain `object`:
 
-#### `path` {String} *Optional*
+#### `path` {String} *optional*
 Same as you'd declare a pattern in a form of a string.
 
-#### `query` {Object} *Optional*
+#### `query` {Object} *optional*
 Plain query object.
 
-### `id` {String} *Optional (but recommended)*
-**Default:** `pattern` if `typeof pattern === 'string'` or `pattern.path` if `typeof pattern === 'object'`
+### `id` {String} *optional (but recommended)*
+**Default:** equals `pattern` if `typeof pattern === 'string'` or `pattern.path` if `typeof pattern === 'object'`
 
 Unique Id of the route. 
 It is recommended that you define route's id, so you can easily navigate to it with `<Link>` component.
@@ -177,7 +180,7 @@ It is recommended that you define route's id, so you can easily navigate to it w
 ### `data` {Object}
 Any arbitrary data you want reflected in the redux store, when the route is matched.
 
-### `routes` {Array} *Optional*
+### `routes` {Array} *optional*
 Any sub-routes a route may have. All the patterns and data of these sub-routes will be merged with their parent's . Sub-routes always take precedence over their parents in the matching process.
 
 ## Example:
@@ -231,29 +234,84 @@ or
 import actions from 'redux-unity-router/actions'
 ```
 
-Actually, these are action-creators (functions, that produce plain action objects). You can use them if you want to programmatically navigate to any part of your application. Most of them correspond to standard methods of browser's History API (except for `goToRoute` and `locationChange`)
+Actually, these are action-creators (functions, that produce plain action objects). You can use them if you want to programmatically navigate to any part of your application. Most of them correspond to standard methods of browser's History API (except for `goToRoute` and `locationChange`).
 
 ### `push(payload)`
 Navigate to new url/path. 
 
-#### `payload` {String/Object}
-You can 
+#### `payload` {String|Object}
+* `payload` of type `string` will be interpreted as path or url.
+* `payload` of type `object` should contain one the following properties:
+
+##### `pathname` {String} *optional*
+e.g. `'/news'`
+##### `search` {String} *optional*
+e.g. `'?edit=true'`
+##### `hash` {String} *optional*
+e.g. `'#title'`
+##### `silent` {Boolean} *optional*
+**Default:** `false`
+
+This extra option allows you to change current location url without propagating changes to the Redux store.
 
 ### `replace(payload)`
 Navigate to new url/path, replacing current history entry.
 
+#### `payload` {String/Object}
+Same as for `push` action.
+
 ### `go(payload)`
 Go back or forward in history stack.
 
-### `goBack(payload)`
+#### `payload` {Integer}
+e.g. `-1`
+
+### `goBack()`
 Equivalent to `go(-1)`
 
-### `goForward(payload)`
+### `goForward()`
 Equivalent to `go(1)`
 
 ### `goToRoute(payload)`
+Navigate to the predefined route.
+
+#### `payload` {Object}
+
+##### `id` {String}
+Valid route ID.
+
+##### `params` {Object} *optional*
+If our route contains parameters, you should provide them here.
+
+##### `query` {Object} *optional*
+Plain query object.
+
+##### `hash` {String} *optional*
+Hash for the resulting url. *optional*
+
+### Example:
+If you've defined a route like this:
+```js
+{
+    id: 'Preferences',
+    pattern: '/prefs/:action'
+}
+```
+and you want to navigate to `/prefs/edit?edit=true#title`, you should dispatch an action like this:
+```js
+store.dispatch(actions.goToRoute({
+  id: 'Preferences', 
+  params: { action: 'edit' }, 
+  query: { edit: true }, 
+  hash: 'title'
+}));
+```
 
 ### `locationChange(payload)`
+You most likely will **never** use this one, as it is used by **Redux-Unity-Router** internally to produce an entirely new router state.
+
+#### payload {Object}
+Check your store for this one! 
 
 ## actionTypes
 ```js
@@ -287,32 +345,50 @@ Although you can easily manage application's layout based on the router's redux 
 Array of routes. We advice you use the same array for `createRouter` and `<RouterProvider>`.
 
 #### `immutable` {Boolean}
+**Default:** `false`
+
 If you use [immutable](https://facebook.github.io/immutable-js/) store, set it to `true`.
 
-#### `slice` {String} *Optional*
+#### `slice` {String} *optional*
+**Default:** `'router'`
+
 Store's key, that will contain router's data. Use the same one you've used in `createRouter` setting up your store.
 
 ## `<Link>`
 ### Props
-Supports any default `<a>` properties
+Supports all default `<a>` properties.
 
-#### `to` {Object|String}
+#### `to` {String|Object}
+* `string` type will be interpreted as **path** or **url** (external urls are supported as well)
+* `object` type can be interpreted 2 ways: if it has property `id`, it will be interpreted as `route` (see [actions.goToRoute](#gotoroutepayload)), otherwise it will be considered as a standard location object (see [actions.push](#pushpayload)).
 
 ### Example
 ```html
+// Navigates to /application
 <Link to="/application">Main page</Link>
-<Link to={{ pathname: '/application/news', query: { id: 'news-id' }, hash: 'comment-box' }}>Main page</Link>
-<Link to={{ id: 'Settings' }}></Link>
+
+// Navigates to /application/news?id=1#comment-box
+<Link to={{ pathname: '/application/news', query: { id: '1' }, hash: 'comment-box' }}>News</Link>
+
+// if route is defined like { id: 'Settings', pattern: '/user/:userId' } navigates to /user/1?edit=true#title
+<Link to={{ id: 'Settings', params: { userId: '1' }, query: { edit: true }, hash: '#title' }}></Link>
 ```
 
 ## `<Fragment>`
+Display react components or other `<Fragment>`s based on current route.
 
 ### Props
 
 #### `id` {String}
-Id yours route from routes. On nesting Fragment ID's joining.
+Route's ID that you want a `<Fragment>` displayed on.
 
-#### `redirect` {String|Object}
+#### `redirect` {String|Object} *optional*
+Redirect to `path`, `url` or `route`, when `id` is the last in the chain of nested `<Fragment>'`s ids. 
+
+See [`<Link>`](#link)'s `to` prop.
+
+#### `component` {React component}  *optional*
+You can pass react component to be used as a direct child of the `<Fragment>`.
 
 ### Example
 ```html
@@ -323,8 +399,10 @@ Id yours route from routes. On nesting Fragment ID's joining.
         Component with my news list.
     </Fragment>
 
+    <Fragment id="Gallery" component={Gallery} /> // imported <Gallery> react component
+
     <Fragment id="Contacts">
-        Component with my contacts.
+       <Fragment id="Map" component={Map}} />  // imported <Map> react component
     </Fragment>
  
    <Fragment id="Redirect" redirect={{ id: 'Redirected' }} />
